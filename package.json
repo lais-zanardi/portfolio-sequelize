@@ -1,0 +1,23 @@
+{
+  "name": "portfolio-academico",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+     "dev": "tsc && node out/main.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lais-zanardi/portfolio-academico.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lais-zanardi/portfolio-academico/issues"
+  },
+  "homepage": "https://github.com/lais-zanardi/portfolio-academico#readme",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
