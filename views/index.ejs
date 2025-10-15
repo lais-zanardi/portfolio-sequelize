@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <%- include('./includes/head') %> <title>Página Inicial</title>
+</head>
+<body>
+    <header>
+        <h1><%= mensagem %></h1> </header>
+    
+    <main>
+        <p>Olá! Eu sou <%= nome %>.</p> <p>Esta página foi desenvolvida usando Node.js, Express e EJS.</p>
+        
+        <a href="/sobre">Saiba mais sobre mim</a>
+    </main>
+    
+    <%- include('./includes/footer') %>
+</body>
+</html>
