@@ -1,0 +1,56 @@
+<%- include('./includes/head') %>
+<%- include('includes/navbar') %>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Minhas Disciplinas</title>
+</head>
+<body>
+    <header>
+        <h1 id="h1-disc">Disciplinas</h1>
+    </header>
+    
+    <main>
+        <p class="p-desc">Total de disciplinas listadas: <%= totalDisciplinas %></p>
+
+        <div class="disciplinas-agrupadas">
+            
+            <% 
+            const semestres = Object.keys(semestresAgrupados).sort((a, b) => a - b);
+            semestres.forEach(semestre => { 
+            %>
+            
+                <section class="semestre-section">
+                    <h2><%= semestre %>º Semestre</h2>
+                    
+                    <ul class="lista-disciplinas">
+                        <% 
+                        semestresAgrupados[semestre].forEach(disc => {
+                            const statusClass = disc.status; 
+                        %>
+                        
+                            <li class="disciplina-item <%= statusClass %>">
+                                <i class="fa-solid <%= 
+                                    (disc.status === 'concluída' ? 'fa-circle-check' : 
+                                    disc.status === 'em andamento' ? 'fa-spinner' : 
+                                    'fa-clock') 
+                                %>"></i>
+                                
+                                <span class="disc-nome"><%= disc.nome %></span>
+                                <span class="disc-status disc-status-<%= statusClass %>">
+                                    <%= statusClass.toUpperCase() %>
+                                </span>
+                            </li>
+                        
+                        <% }); %>
+                    </ul>
+                </section>
+                
+            <% }); %>
+
+        </div>
+    </main>
+    
+    <%- include('./includes/footer') %>
+</body>
+</html>
