@@ -244,7 +244,6 @@ i {
     margin-bottom: 20px;
 }
 
-
 .section-cta-bg {
     background-color: #3E4451; 
     text-align: center;
@@ -258,34 +257,90 @@ i {
     margin-bottom: 25px;
 }
 
-
-/*  DISCIPLINAS   */
-.lista-disciplinas {
-    list-style: none; 
-    padding: 0;
-    max-width: 800px;
-    margin: 30px auto; 
+.disciplinas-agrupadas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5em;
+    padding-inline-start: 2.5em;
+    padding-inline-end: 2.5em;
 }
 
-.lista-disciplinas li {
-    background-color: #3E4451; 
-    border-left: 5px solid #C678DD; 
+#h1-disc {
+    display: flex;
+    padding-top: 2em;
+    padding-left: 2em;
+}
+
+.p-desc {
+    padding-left: 2em;
+}
+.semestre-section h2 {
+    color: #ABB2BF; 
+    text-align: center;
+    border-bottom: 2px solid #3E4451;
+    padding-bottom: 10px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.lista-disciplinas {
+    list-style: none;
+    padding: 0;
+    margin: 30px auto;
+}
+
+.disciplina-item {
+    background-color: #3E4451;     
     margin-bottom: 10px;
     padding: 15px 20px;
     border-radius: 4px;
     display: flex; 
+    justify-content: space-between; 
     align-items: center;
     font-size: 1.05em;
     color: #ABB2BF;
+    border-left: 5px solid transparent; 
 }
 
-.lista-disciplinas li i {
+.disciplina-item i {
     color: #C678DD; 
     margin-right: 15px;
     font-size: 1.2em;
 }
 
-/* Estilo para o cabeçalho H2 dentro do MAIN */
+.disc-nome {
+    flex-grow: 1; 
+}
+
+.disciplina-item.concluida {
+    border-left-color: #50fa7b; 
+}
+.disciplina-item.concluida i {
+    color: #50fa7b;
+}
+
+.disciplina-item.andamento {
+    border-left-color: #f1fa8c; 
+}
+.disciplina-item.andamento i {
+    color: #f1fa8c;
+}
+
+.disciplina-item.pendente {
+    border-left-color: #8be9fd; 
+}
+.disciplina-item.pendente i {
+    color: #8be9fd;
+}
+
+.disc-status {
+    font-size: 0.75em;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: normal;
+    color: #ABB2BF;
+}
+
 main h2 {
     color: #C678DD; 
     text-align: center;
@@ -293,7 +348,6 @@ main h2 {
 }
 
 /* SOBRE */
-
 .about-page {
     max-width: 900px; 
     margin: 0 auto;
