@@ -7,7 +7,7 @@ html {
 }
 
 body {
-    background-color: #282C34;
+    background: linear-gradient(to bottom, #282C34 0%, #20232A 100%);
     color: #ABB2BF;
     font-family: 'Inter', sans-serif;
     margin: 0;
@@ -36,13 +36,6 @@ a:hover {
 i {
     display: inline-block;
     align-items: end;
-}
-
-footer {
-    width: 100%;
-    padding: 30px 50px; 
-    background-color: #282C34; 
-    border-top: 1px solid #3E4451; 
 }
 
 .logo-lais-dev {
@@ -83,20 +76,6 @@ footer {
     text-align: center;
 }
 
-.footer-content {
-    display: flex;
-    justify-content: space-between; 
-    align-items: center;
-    margin: 0;
-}
-
-.footer-call-to-action {
-    font-size: 1.1em;
-    font-weight: 500;
-    color: #ABB2BF;
-    margin: 0;
-}
-
 .social-icons {
     display: flex;
     gap: 2em;
@@ -110,4 +89,380 @@ footer {
 
 .social-icons a:hover {
     color: #C678DD;
+}
+
+/* SEÇÕES */
+.section-padding {
+    padding: 60px 0;
+}
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ABB2BF; 
+}
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #ABB2BF;
+    margin-bottom: 40px;
+}
+.section-more-link {
+    text-align: center;
+    margin-top: 40px;
+}
+.text-link {
+    color: #C678DD;
+    font-weight: 500;
+}
+
+/* BOTÕES */
+.btn {
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: background-color 0.3s, color 0.3s;
+    display: inline-block;
+    text-decoration: none;
+}
+.btn-primary {
+    background-color: #C678DD;
+    color: #282C34;
+}
+.btn-primary:hover {
+    background-color: #a05eb9;
+    color: #282C34;
+    text-decoration: none;
+}
+.btn-secondary {
+    background: none;
+    border: 1px solid #C678DD;
+    color: #C678DD;
+}
+.btn-secondary:hover {
+    background-color: #C678DD;
+    color: #282C34;
+    text-decoration: none;
+}
+
+/* HOME PAGE */
+.hero-section {
+    text-align: center;
+    padding: 100px 20px;
+    border-bottom: 1px solid #3E4451;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #FFF;
+    margin: 0 0 10px 0;
+}
+.hero-tagline {
+    font-size: 1.5rem;
+    color: #C678DD;
+    margin-bottom: 25px;
+}
+.hero-intro {
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    font-size: 1.1rem;
+}
+.hero-actions a {
+    margin: 0 10px;
+}
+
+.project-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+.project-card {
+    background-color: #3E4451;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 20px;
+    text-align: center;
+}
+.project-image-placeholder {
+    height: 150px;
+    background-color: #5d6676; 
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+.card-title {
+    font-size: 1.4rem;
+    color: #ABB2BF;
+    margin: 0 0 5px 0;
+}
+.card-tech {
+    color: #C678DD;
+    font-size: 0.9em;
+}
+
+.tech-stack-section {
+    text-align: center;
+    border-bottom: 1px solid #3E4451;
+}
+.tech-icons-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+}
+.tech-item {
+    text-align: center;
+    font-size: 1rem;
+}
+.tech-icon {
+    display: block;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    font-size: 1.5rem;
+    margin: 0 auto 5px auto;
+    background-color: #3E4451;
+    color: #78d5dd; 
+    border-radius: 50%;
+}
+
+.about-quick-section {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.quick-quote {
+    font-style: italic;
+    font-size: 1.3rem;
+    color: #C678DD;
+    margin-bottom: 20px;
+}
+.quick-summary {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+
+.section-cta-bg {
+    background-color: #3E4451; 
+    text-align: center;
+}
+.cta-title {
+    color: #FFF;
+    margin-bottom: 15px;
+}
+.cta-email p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+
+/*  DISCIPLINAS   */
+.lista-disciplinas {
+    list-style: none; 
+    padding: 0;
+    max-width: 800px;
+    margin: 30px auto; 
+}
+
+.lista-disciplinas li {
+    background-color: #3E4451; 
+    border-left: 5px solid #C678DD; 
+    margin-bottom: 10px;
+    padding: 15px 20px;
+    border-radius: 4px;
+    display: flex; 
+    align-items: center;
+    font-size: 1.05em;
+    color: #ABB2BF;
+}
+
+.lista-disciplinas li i {
+    color: #C678DD; 
+    margin-right: 15px;
+    font-size: 1.2em;
+}
+
+/* Estilo para o cabeçalho H2 dentro do MAIN */
+main h2 {
+    color: #C678DD; 
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* SOBRE */
+
+.about-page {
+    max-width: 900px; 
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.about-title {
+    font-size: 4rem; 
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+.section-paragraph {
+    font-size: 1.1rem;
+    color: #444; 
+    max-width: 600px; 
+}
+
+.illustration-container {
+    padding: 20px;
+    background-color: #B4FF9A;
+    border-radius: 8px;
+    margin-bottom: 60px;
+    overflow: hidden; 
+    max-width: 700px;
+}
+
+.about-illustration {
+    width: 100%;
+    height: auto;
+    display: block; 
+}
+
+
+/* Hobbies */
+
+.section-hobbies {
+    background-color: #ebebeb; 
+    padding: 60px 40px;
+    margin: 60px -20px; 
+}
+
+.hobbies-content {
+    max-width: 860px; 
+    margin: 0 auto;
+}
+
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.hobby-card {
+    height: 180px;
+    background-color: #ccc; 
+    border-radius: 8px;
+    background-image: linear-gradient(to top right, #ffc7d6, #d7e089);
+    opacity: 0.9;
+}
+.hobby-2 { background-image: linear-gradient(to top right, #c7c7ff, #a49aff); }
+.hobby-3 { background-image: linear-gradient(to top right, #f0ffb4, #e5ffc9); }
+
+.section-experience {
+    margin-top: 60px;
+    padding-bottom: 40px;
+}
+
+.experience-list {
+    margin-top: 30px;
+}
+
+.experience-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.experience-item:first-child {
+    border-top: 1px solid #ddd;
+}
+
+.experience-name {
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.experience-year {
+    font-size: 1.3rem;
+    color: #555;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 15px;
+    }
+    .hero-title {
+        font-size: 3rem;
+    }
+    .hero-tagline {
+        font-size: 1.2rem;
+    }
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .hero-actions a {
+        margin: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .project-cards-grid {
+        grid-template-columns: 1fr; 
+    }
+    .tech-icons-grid {
+        gap: 15px;
+    }
+    .tech-icon {
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+        font-size: 1.2rem;
+    }
+    main {
+        padding: 15px;
+    }
+    
+    .logo-lais-dev {
+        font-size: 2em; 
+    }
+
+    .social-icons {
+        gap: 1.5em;
+    }
+
+    .copyright {
+        font-size: 0.8em;
+        margin-top: 15px; 
+    }
+
+    .about-title {
+        font-size: 3rem;
+    }
+    .section-hobbies {
+        padding: 40px 20px;
+    }
+    .hobbies-grid {
+        grid-template-columns: 1fr; 
+    }
 }
