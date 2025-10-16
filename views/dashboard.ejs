@@ -1,0 +1,46 @@
+<%- include('includes/head', { pageTitle: pageTitle }) %>
+<%- include('includes/navbar') %>
+<main class="section-padding">
+    <section class="dashboard-section">
+        <h1 class="section-title">Dashboard Acadêmico</h1>
+        <p class="section-subtitle">Estatísticas e métricas de desempenho do portfólio.</p>
+
+        <div class="stats-grid">
+            
+            <div class="stat-card">
+                <i class="fa-solid fa-clipboard-check"></i> 
+                <span class="stat-number"><%= stats.percentualConcluidas %>%</span> 
+                <p class="stat-label">Concluídas</p>
+                <p class="stat-context">(<%= stats.concluidasCount %> de <%= stats.totalDisciplinas %> matérias)</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-code"></i>
+                <span class="stat-number"><%= stats.projetosConcluidos %></span>
+                <p class="stat-label">Projetos Concluídos/Em Destaque</p>
+            </div>
+
+            <div class="stat-card stat-card-list">
+                <i class="fa-solid fa-chart-bar"></i>
+                <p class="stat-label-list">Tecnologias Mais Frequentes</p>
+                
+                <ul class="tech-list">
+                    <% if (stats.tecnologiasMaisUsadas && stats.tecnologiasMaisUsadas.length > 0) { %>
+                        <% stats.tecnologiasMaisUsadas.forEach(tech => { %>
+                            <li><%= tech %></li>
+                        <% }); %>
+                    <% } else { %>
+                        <li>Nenhuma tecnologia registrada.</li>
+                    <% } %>
+                </ul>
+            </div>
+            
+        </div>
+        
+        <div class="section-more-link">
+            <a href="/disciplinas" class="text-link">Ver Detalhes das Disciplinas →</a>
+        </div>
+
+    </section>
+</main>
+<%- include('includes/footer') %>

@@ -80,7 +80,47 @@ app.get('/contato', (req, res) => {
 });
 
 app.get('/dashboard', (req, res) => {
-    res.render('dashboard', { pageTitle: 'Dashboard Admin', listaProjetos: projetos });
+    // CÁLCULO DAS ESTATÍSTICAS
+    // Total de disciplinas
+    const totalDisciplinas = disciplinas.length;
+
+    // Conta disciplinas concluídas
+    const disciplinasConcluidasCount = disciplinas.filter(disc => disc.status === 'concluída').length;
+
+    // Calcula a Porcentagem de Disciplinas Concluídas
+    const percentualConcluidas = totalDisciplinas > 0 
+        ? Math.round((disciplinasConcluidasCount / totalDisciplinas) * 100) 
+        : 0; 
+
+    // Número de projetos concluídos 
+    const projetosConcluidos = projetos.length; 
+
+    // Tecnologias mais usadas
+    const tecnologiaContagem = projetos.reduce((acc, projeto) => {
+        const techs = projeto.tecnologia.split(',').map(t => t.trim());
+        techs.forEach(tech => {
+            if (tech) {
+                acc[tech] = (acc[tech] || 0) + 1;
+            }
+        });
+        return acc;
+    }, {});
+    
+    const tecnologiasMaisUsadas = Object.entries(tecnologiaContagem)
+        .sort(([, a], [, b]) => b - a) 
+        .map(([tech, count]) => `${tech} (${count} projetos)`);
+
+    res.render('dashboard', { 
+        pageTitle: 'Dashboard | Estatísticas',
+        stats: {
+            percentualConcluidas: percentualConcluidas,
+            concluidasCount: disciplinasConcluidasCount,
+            totalDisciplinas: totalDisciplinas, 
+            
+            projetosConcluidos: projetosConcluidos,
+            tecnologiasMaisUsadas: tecnologiasMaisUsadas.slice(0, 5)
+        }
+    });
 });
 
 
