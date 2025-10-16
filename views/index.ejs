@@ -1,19 +1,86 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <%- include('./includes/head') %> <title>Página Inicial</title>
-</head>
-<body>
-    <header>
-        <h1>olá!</h1>
-    </header>
-    
-    <main>
-        <p>Olá! Eu sou Laís Zanardi Inocêncio</p> <p>Esta página foi desenvolvida usando Node.js, Express e EJS.</p>
+<!-- views/index.ejs -->
+<%- include('includes/head', { pageTitle: pageTitle }) %>
+<%- include('includes/navbar') %>
+
+<main class="main-content">
+
+    <!-- HERO  -->
+    <section class="hero-section">
+        <h1 class="hero-title">Laís Zanardi Inocêncio</h1>
+        <p class="hero-tagline">Desenvolvedora com Foco em Back-end</p>
         
-        <a href="/sobre">Saiba mais sobre mim</a>
-    </main>
+        <p class="hero-intro">
+            Sou movida pela curiosidade em como as coisas funcionam. Meu foco está em dominar a lógica de servidor, manipulação de dados e desenvolver endpoints seguros.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/projetos" class="btn btn-primary">Projetos</a>
+            <a href="/contato" class="btn btn-secondary">Contato</a>
+        </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="projects-highlight-section section-padding">
+        <h2 class="section-title">Projetos de Destaque</h2>
+        
+        <div class="project-cards-grid">
+            <% 
+                const featuredProjects = Array.isArray(projetos) ? projetos.slice(0, 3) : [];
+                featuredProjects.forEach(projeto => { 
+            %>
+                <div class="project-card">
+                    <div class="project-image-placeholder"></div>
+                    <h3 class="card-title"><%= projeto.titulo %></h3>
+                    <p class="card-tech">Tecnologias: **<%= projeto.tecnologia %>**</p>
+                    <a href="/projetos/<%= projeto.id %>" class="card-link">Detalhes &rarr;</a>
+                </div>
+            <% }); %>
+        </div>
+
+        <div class="section-more-link">
+            <a href="/projetos" class="text-link">Ver Todos os Projetos (<%= Array.isArray(projetos) ? projetos.length : 0 %>+) &rarr;</a>
+        </div>
+    </section>
+
+    <!-- HABILIDADES/TECNOLOGIAS -->
+    <section class="tech-stack-section section-padding">
+        <h2 class="section-title">Meu Arsenal de Ferramentas</h2>
+        
+         <div class="tech-icons-grid">
+            <div class="tech-item"><span class="tech-icon icon-python">PY</span><p>Python</p></div>
+            <div class="tech-item"><span class="tech-icon icon-java">J</span><p>Java (Ada Tech)</p></div>
+            <div class="tech-item"><span class="tech-icon icon-ia">LLM</span><p>IA Generativa / LLMs</p></div>
+            <div class="tech-item"><span class="tech-icon icon-db">SQL</span><p>MySQL / Dados</p></div>
+            <div class="tech-item"><span class="tech-icon icon-js">JS</span><p>JavaScript / Backend Lógica</p></div>
+            <div class="tech-item"><span class="tech-icon icon-agile">AGL</span><p>Metodologias Ágeis</p></div>
+            <div class="tech-item"><span class="tech-icon icon-git">GIT</span><p>Git / GitHub</p></div>
+        </div>
+
+        <div class="section-more-link">
+            <a href="/disciplinas" class="text-link">Veja Minhas Formações Acadêmicas &rarr;</a>
+        </div>
+    </section>
+
+    <!-- sobre -->
+    <section class="about-quick-section section-padding">
+        <blockquote class="quick-quote">
+            "Forte base em Java e Python. Apaixonada por otimizar processos e aprender continuamente."
+        </blockquote>
+        <p class="quick-summary">
+            Minha experiência como Estagiária de Engenharia me deu base em automação (Sheets Apps Script, Excel VBA) e desenvolvimento de dashboards. Busco um **Estágio em Inteligência Artificial** focado na **lógica de sistemas e processamento de dados**.
+        </p>
+        <a href="/sobre" class="text-link">Conheça Mais Sobre Minha Trajetória &rarr;</a>
+    </section>
     
-    <%- include('./includes/footer') %>
-</body>
-</html>
+    <!-- CONTATO -->
+    <section class="contact-subtle-section section-padding section-cta-bg">
+        <h2 class="section-title cta-title">Tenho o Perfil Ideal para sua Vaga de IA?</h2>
+        <div class="cta-email">
+            <p>Entre em contato para discutir oportunidades de Estágio na área de Inteligência Artificial e correlatas.</p>
+            <a href="/contato" class="btn btn-primary btn-large">Enviar E-mail</a>
+        </div>
+    </section>
+
+</main>
+
+<%- include('includes/footer') %>
