@@ -1,0 +1,24 @@
+<nav class="main-navbar">
+    <div class="navbar-container">
+        <!-- Logo ou Nome do Site (Link para Home) -->
+        <a href="/">
+            <div class="logo-lais-dev">
+            <span class="pixel-l"></span><span class="lais-text">laís</span><span class="dev-text">.dev</span>
+            </div>
+        </a>
+        
+        <!-- Lista de Links de Navegação -->
+        <ul class="navbar-links">
+            <li><a href="/sobre" class="<%= typeof currentPage !== 'undefined' && currentPage === 'sobre' ? 'active' : '' %>">Sobre</a></li>
+            <li><a href="/disciplinas" class="<%= typeof currentPage !== 'undefined' && currentPage === 'disciplinas' ? 'active' : '' %>">Disciplinas</a></li>
+            <li><a href="/projetos" class="<%= typeof currentPage !== 'undefined' && currentPage === 'projetos' ? 'active' : '' %>">Projetos</a></li>
+            <li><a href="/contato" class="<%= typeof currentPage !== 'undefined' && currentPage === 'contato' ? 'active' : '' %>">Contato</a></li>
+            <li class="admin-link"><a href="/dashboard" class="<%= typeof currentPage !== 'undefined' && currentPage === 'dashboard' ? 'active' : '' %>">Dashboard</a></li>
+        </ul>
+        
+        <!-- Botão de Hambúrguer (para mobile) -->
+        <button class="menu-toggle" aria-label="Abrir menu de navegação">
+            &#9776;
+        </button>
+    </div>
+</nav>

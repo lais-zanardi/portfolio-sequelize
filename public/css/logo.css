@@ -1,0 +1,29 @@
+.logo-lais-dev {
+    font-family: 'Space Grotesk', sans-serif; 
+    font-size: 2.5em; 
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    user-select: none;
+}
+
+.pixel-l {
+    width: 0.2em;
+    height: 0.2em;
+    background-color: #78d5dd; 
+    margin-right: 0.05em;
+    transform: translateY(-0.35em);
+}
+
+.lais-text {
+    color: #ABB2BF; 
+    font-weight:lighter;
+}
+
+.dev-text {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #C678DD; 
+    font-weight: lighter;
+    font-size: 0.65em;
+    margin-left: 0.05em;
+}
