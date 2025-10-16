@@ -429,6 +429,58 @@ main h2 {
 .hobby-2 { background-image: linear-gradient(to top right, #c7c7ff, #a49aff); }
 .hobby-3 { background-image: linear-gradient(to top right, #f0ffb4, #e5ffc9); }
 
+/* CONTATO */
+.contato-section {
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contato-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.contato-card {
+    background-color: #3E4451; 
+    padding: 30px 20px;
+    border-radius: 8px;
+    border-top: 4px solid #C678DD; 
+    transition: transform 0.3s ease;
+}
+
+.contato-card:hover {
+    transform: translateY(-5px); 
+}
+
+.contato-card i {
+    font-size: 2.5rem;
+    color: #C678DD;
+    margin-bottom: 15px;
+    display: block; 
+}
+
+.contato-card h2 {
+    font-size: 1.5rem;
+    color: #F0F0F0; 
+    margin-bottom: 5px;
+}
+
+.contato-card p {
+    color: #ABB2BF; 
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.telefone-text {
+    color: #C678DD !important; 
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
 @media (max-width: 768px) {
     .hero-section {
         padding: 60px 15px;
@@ -497,5 +549,8 @@ main h2 {
     }
     .section-hobbies {
         margin: 0;
+    }
+    .contato-grid {
+        grid-template-columns: 1fr;
     }
 }

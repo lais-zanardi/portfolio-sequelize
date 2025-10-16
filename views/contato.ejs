@@ -1,0 +1,41 @@
+<%- include('includes/navbar') %>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <%- include('./includes/head') %>
+    <title><%= pageTitle %></title>
+</head>
+<body>
+
+    <header>
+        </header>
+    
+    <main class="section-padding">
+        <section class="contato-section">
+            <h1 class="section-title">Entre em Contato</h1>
+            <p class="section-subtitle">
+                Gostaria de discutir um projeto, uma oportunidade ou apenas trocar uma ideia?
+                Envie um e-mail ou conecte-se pelas redes sociais.
+            </p>
+
+            <div class="contato-grid">
+                
+                <div class="contato-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <h2>E-mail</h2>
+                    <p>Principal canal para dúvidas e propostas.</p>
+                    <a href="mailto:<%= contato.email %>" class="text-link">Enviar e-mail</a>
+                </div>
+
+                <div class="contato-card">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                    <h2>LinkedIn</h2>
+                    <p>Vamos nos conectar?</p>
+                    <a href="<%= contato.linkedin %>" target="_blank" class="text-link">Visitar Perfil</a>
+                </div>
+        </section>
+    </main>
+    
+    <%- include('./includes/footer') %>
+</body>
+</html>

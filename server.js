@@ -67,7 +67,16 @@ app.get('/projetos/:id/editar', (req, res) => {
 });
 
 app.get('/contato', (req, res) => {
-    res.render('contato', { pageTitle: 'Contato' });
+    const contatoInfo = {
+        email: "zanardilais@gmail.com",
+        linkedin: "https://www.linkedin.com/in/lais-zanardi-inocencio/",
+        telefone: "(17) 98194-5090" 
+    };
+    
+    res.render('contato', { 
+        pageTitle: 'Contato',
+        contato: contatoInfo
+    });
 });
 
 app.get('/dashboard', (req, res) => {
