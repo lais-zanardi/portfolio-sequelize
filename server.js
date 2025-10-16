@@ -17,7 +17,11 @@ app.use(express.json());
 
 // ROTAS: GET
 app.get('/', (req, res) => {
-     res.render('index', { pageTitle: 'Home' });
+    res.render('index', { 
+        pageTitle: 'Home',
+        projetos: projetos, 
+        currentPage: 'home' 
+    });
 });
 
 app.get('/sobre', (req, res) => {
@@ -25,7 +29,21 @@ app.get('/sobre', (req, res) => {
 });
 
 app.get('/disciplinas', (req, res) => {
-    res.render('disciplinas', { pageTitle: 'Disciplinas' });
+   const disciplinasAgrupadas = disciplinas.reduce((acc, disciplina) => {
+        const semestreKey = disciplina.semestre;
+        if (!acc[semestreKey]) {
+            acc[semestreKey] = [];
+        }
+        acc[semestreKey].push(disciplina);
+        
+        return acc;
+    }, {});
+
+    res.render('disciplinas', { 
+        semestresAgrupados: disciplinasAgrupadas,
+        totalDisciplinas: disciplinas.length,
+        pageTitle: 'Minhas Disciplinas'
+    });
 });
 
 app.get('/projetos', (req, res) => {
@@ -118,56 +136,56 @@ const dadosEstudante = {
 // Disciplinas
 const disciplinas = [
     // 1º Semestre
-    "Modelagem de Banco de Dados",
-    "Desenvolvimento Web I",
-    "Algoritmo e Lógica de Programação",
-    "Engenharia de Software I",
-    "Design Digital",
-    "Sistemas Operacionais e Redes de Computadores",
+    { nome: "Modelagem de Banco de Dados", semestre: 1, status: "concluída" },
+    { nome: "Desenvolvimento Web I", semestre: 1, status: "concluída" },
+    { nome: "Algoritmo e Lógica de Programação", semestre: 1, status: "concluída" },
+    { nome: "Engenharia de Software I", semestre: 1, status: "concluída" },
+    { nome: "Design Digital", semestre: 1, status: "concluída" },
+    { nome: "Sistemas Operacionais e Redes de Computadores", semestre: 1, status: "concluída" },
     
-    // 2º Semestre
-    "Banco de Dados Relacional",
-    "Desenvolvimento Web II",
-    "Técnicas de Programação I",
-    "Engenharia de Software II",
-    "Estrutura de Dados",
-    "Matemática para Computação",
+    //  2º Semestre 
+    { nome: "Banco de Dados Relacional", semestre: 2, status: "em andamento" },
+    { nome: "Desenvolvimento Web II", semestre: 2, status: "em andamento" },
+    { nome: "Técnicas de Programação I", semestre: 2, status: "em andamento" },
+    { nome: "Engenharia de Software II", semestre: 2, status: "em andamento" },
+    { nome: "Estrutura de Dados", semestre: 2, status: "em andamento" },
+    { nome: "Matemática para Computação", semestre: 2, status: "em andamento" },
     
-    // 3º Semestre
-    "Banco de Dados Não-Relacional",
-    "Desenvolvimento Web III",
-    "Técnicas de Programação II",
-    "Gestão Ágil de Projetos de Software",
-    "Interação Humano Computador",
-    "Álgebra Linear",
-    "Inglês I",
-    
+    // 3º Semestre 
+    { nome: "Banco de Dados Não-Relacional", semestre: 3, status: "pendente" },
+    { nome: "Desenvolvimento Web III", semestre: 3, status: "pendente" },
+    { nome: "Técnicas de Programação II", semestre: 3, status: "pendente" },
+    { nome: "Gestão Ágil de Projetos de Software", semestre: 3, status: "pendente" },
+    { nome: "Interação Humano Computador", semestre: 3, status: "pendente" },
+    { nome: "Álgebra Linear", semestre: 3, status: "pendente" },
+    { nome: "Inglês I", semestre: 3, status: "pendente" },
+
     // 4º Semestre
-    "Integração e Entrega Contínua",
-    "Laboratório de Des. Web",
-    "Programação para Dispositivos Móveis I",
-    "Internet das Coisas e Aplicações",
-    "Experiência do Usuário",
-    "Estatística Aplicada",
-    "Inglês II",
+    { nome: "Integração e Entrega Contínua", semestre: 4, status: "pendente" },
+    { nome: "Laboratório de Des. Web", semestre: 4, status: "pendente" },
+    { nome: "Programação para Dispositivos Móveis I", semestre: 4, status: "pendente" },
+    { nome: "Internet das Coisas e Aplicações", semestre: 4, status: "pendente" },
+    { nome: "Experiência do Usuário", semestre: 4, status: "pendente" },
+    { nome: "Estatística Aplicada", semestre: 4, status: "pendente" },
+    { nome: "Inglês II", semestre: 4, status: "pendente" },
     
     // 5º Semestre
-    "Segurança no Desenvolvimento de Aplicações",
-    "Lab. de Des. p/ Dispositivos Móveis",
-    "Programação para Dispositivos Móveis II",
-    "Aprendizagem de Máquina",
-    "Computação em Nuvem I",
-    "Fundamento da Redação Técnica",
-    "Inglês III",
+    { nome: "Segurança no Desenvolvimento de Aplicações", semestre: 5, status: "pendente" },
+    { nome: "Lab. de Des. p/ Dispositivos Móveis", semestre: 5, status: "pendente" },
+    { nome: "Programação para Dispositivos Móveis II", semestre: 5, status: "pendente" },
+    { nome: "Aprendizagem de Máquina", semestre: 5, status: "pendente" },
+    { nome: "Computação em Nuvem I", semestre: 5, status: "pendente" },
+    { nome: "Fundamento da Redação Técnica", semestre: 5, status: "pendente" },
+    { nome: "Inglês III", semestre: 5, status: "pendente" },
     
-    // 6º Semestre
-    "Mineração de Dados (R)",
-    "Lab. de Des. Multiplataforma",
-    "Qualidade e Teste de Software",
-    "Processamento de Linguagem Natural (R)",
-    "Computação em Nuvem II (R)",
-    "Ética Profissional e Patente",
-    "Inglês IV"
+    // 6º Semestre 
+    { nome: "Mineração de Dados (R)", semestre: 6, status: "pendente" },
+    { nome: "Lab. de Des. Multiplataforma", semestre: 6, status: "pendente" },
+    { nome: "Qualidade e Teste de Software", semestre: 6, status: "pendente" },
+    { nome: "Processamento de Linguagem Natural (R)", semestre: 6, status: "pendente" },
+    { nome: "Computação em Nuvem II (R)", semestre: 6, status: "pendente" },
+    { nome: "Ética Profissional e Patente", semestre: 6, status: "pendente" },
+    { nome: "Inglês IV", semestre: 6, status: "pendente" }
 ];
 
 // Projetos 
