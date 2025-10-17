@@ -1,0 +1,24 @@
+portfolio-nodejs-ejs/                 # Pasta raiz do projeto (o nome do seu repositório)
+├── node_modules/                     # Diretório gerado pelo NPM. Contém todos os pacotes e dependências instaladas.
+│                                     # *DEVE ser ignorada pelo Git (.gitignore)*
+├── public/                           # Diretório para arquivos estáticos, acessíveis diretamente pelo navegador.
+│                                     # Precisa ser configurado no Express com 'app.use(express.static('public'))'.
+│   ├── css/                          # Contém arquivos de estilo (Cascading Style Sheets).
+│   │   └── style.css                 # Arquivo principal de estilos para o layout do portfólio.
+│   └── js/                           # Contém scripts JavaScript que rodam no lado do cliente (navegador).
+│       └── script.js                 # Arquivo para interações de front-end (se houver).
+├── views/                            # Diretório obrigatório para o EJS (o motor de templates).
+│                                     # Contém todos os templates HTML dinâmicos.
+│   ├── includes/                     # Pasta para templates parciais (partials) reutilizáveis.
+│   │   └── head.ejs                  # Contém o cabeçalho HTML (<head>) para inclusão em todas as páginas.
+│   │   └── footer.ejs                # Contém o rodapé da página (<footer>) para inclusão em todas as páginas.
+│   ├── index.ejs                     # Template da Rota principal (Página Inicial - '/').
+│   ├── sobre.ejs                     # Template da Rota '/sobre' (Exibe o OBJETO com dados do estudante).
+│   ├── disciplinas.ejs               # Template da Rota '/disciplinas' (Exibe o ARRAY de disciplinas).
+│   ├── projetos.ejs                  # Template da Rota '/projetos' (Exibe a LISTA DE OBJETOS - CRUD).
+│   ├── contato.ejs                   # Template da Rota '/contato'.
+│   └── dashboard.ejs                 # Template da Rota '/dashboard' (Exibe estatísticas).
+├── server.js                         # OU main.js. É o ponto de entrada da aplicação. 
+│                                     # Inicia o servidor Express e define todas as rotas e lógicas.
+├── package.json                      # Arquivo que lista as dependências ('express', 'ejs') e os scripts do projeto.
+└── package-lock.json                 # Arquivo que rastreia as versões exatas de todas as dependências instaladas.

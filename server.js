@@ -2,6 +2,9 @@ const express = require('express');
 const app = express();
 const PORT = 3000;
 
+const methodOverride = require('method-override');
+app.use(methodOverride('_method'));
+
 // Configura EJS
 app.set('view engine', 'ejs');
 app.set('views', './views');
@@ -55,12 +58,11 @@ app.get('/projetos/novo', (req, res) => {
 });
 
 app.get('/projetos/:id/editar', (req, res) => {
-    const id = parseInt(req.params.id);
+  const id = parseInt(req.params.id);
     const projeto = projetos.find(p => p.id === id);
 
     if (projeto) {
-        // Renderiza o formulário de edição com os dados atuais do projeto
-        res.render('form_editar_projeto', { pageTitle: `Editar: ${projeto.titulo}`, projeto });
+        res.render('form_editor_projeto', { pageTitle: `Editar: ${projeto.titulo}`, projeto });
     } else {
         res.status(404).send('Projeto não encontrado.');
     }
@@ -132,6 +134,7 @@ app.post('/projetos', (req, res) => {
         titulo: req.body.titulo,
         descricao: req.body.descricao,
         tecnologia: req.body.tecnologia,
+        link: req.body.link,
     };
 
     projetos.push(novoProjeto);
@@ -149,10 +152,11 @@ app.put('/projetos/:id', (req, res) => {
             titulo: req.body.titulo || projetos[index].titulo,
             descricao: req.body.descricao || projetos[index].descricao,
             tecnologia: req.body.tecnologia || projetos[index].tecnologia,
+            link: req.body.link || projetos[index].link,
         };
 
         console.log(`[PUT] Projeto atualizado: ${projetos[index].titulo}`);
-        res.status(200).json({ message: 'Projeto atualizado com sucesso!', projeto: projetos[index] });
+        res.redirect('/projetos');
     } else {
         res.status(404).json({ error: 'Projeto não encontrado para atualização.' });
     }
@@ -166,9 +170,9 @@ app.delete('/projetos/:id', (req, res) => {
 
     if (projetos.length < initialLength) {
         console.log(`[DELETE] Projeto deletado com ID: ${id}`);
-        res.status(204).send(); 
+        res.redirect('/projetos'); 
     } else {
-        res.status(404).json({ error: 'Projeto não encontrado para exclusão.' });
+        res.status(404).send('Projeto não encontrado para exclusão.');
     }
 });
 
@@ -241,15 +245,17 @@ const disciplinas = [
 let projetos = [
     { 
         id: 1, 
-        titulo: "Portfólio lais.dev", 
-        descricao: "Meu novo portfólio minimalista.", 
-        tecnologia: "React, Tailwind" 
+        titulo: "Plataforma de Análise do Comércio Exterior Paulista", 
+        descricao: "Projeto acadêmico foi desenvolvido em equipe, conta com uma plataforma web interativa que analisa e visualiza o desempenho dos municípios do estado de São Paulo no comércio exterior, utilizando dados abertos do Ministério do Desenvolvimento, Indústria, Comércio e Serviços. Como parte do dev team, atuei na prototipagem do site e no desenvolvimento de gráficos interativos para visualização de dados. Fui também responsável por tornar a página de gráficos responsiva, garantindo uma boa experiência em diferentes dispositivos.", 
+        tecnologia: "Python, Flask, Google Colab, Figma, HTML5, CSS3, Git",
+        link: "https://github.com/arthur-oliver/API-Crows" 
     },
     { 
         id: 2, 
-        titulo: "App de Tarefas", 
-        descricao: "Um gerenciador de tarefas simples com Node.js.", 
-        tecnologia: "Node.js, EJS, SQLite" 
+        titulo: "Plataforma de Gestão Integrada", 
+        descricao: "Atuando como Product Owner (PO), liderei o desenvolvimento de uma Plataforma de Gestão Integrada para resolver o problema crítico da fragmentação operacional. O objetivo do produto foi criar um sistema unificado, centralizado e intuitivo para padronizar o fluxo de trabalho. Trabalhei diretamente na definição da visão do produto, priorização do backlog e gestão de stakeholders, garantindo que a solução entregasse o máximo valor de negócio.", 
+        tecnologia: "Typescript, React, Javascript, Tailwind CSS, Git, Figma, Vertabelo, MySQL",
+        link: "https://github.com/gustasvos/kingfisher-fatec-api"
     },
 ];
 let nextId = 3;

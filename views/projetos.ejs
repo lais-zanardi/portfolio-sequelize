@@ -1,0 +1,47 @@
+<%- include('includes/head', { pageTitle: pageTitle }) %>
+<%- include('includes/navbar') %>
+<main class="section-padding">
+    <section class="projetos-listagem-section">
+        <h1 class="section-title">Meus Projetos</h1>
+        <p class="section-subtitle">Projetos acadêmicos e pessoais desenvolvidos, destacando as tecnologias utilizadas.</p>
+
+        <div class="add-button-container">
+            <a href="/projetos/novo" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Adicionar Novo Projeto
+            </a>
+        </div>
+        
+        <div class="project-cards-grid">
+            
+            <% listaProjetos.forEach(projeto => { %>
+                <div class="project-card">
+                    
+                    <h2 class="card-title"><%= projeto.titulo %></h2>
+                    <p class="card-description"><%= projeto.descricao %></p>
+                    <p class="card-tech">Tecnologias: <strong><%= projeto.tecnologia %></strong></p>
+                    
+                    <div class="card-actions">
+                        <% if (projeto.link) { %>
+                            <a href="<%= projeto.link %>" target="_blank" class="text-link">
+                                <i class="fa-brands fa-github"></i> Repositório</a><span style="margin: 0 5px; color: #3E4451;">|</span> <% } %>
+                        <a href="/projetos/<%= projeto.id %>/editar" class="text-link">Editar</a>
+                        
+                        <form action="/projetos/<%= projeto.id %>?_method=DELETE" method="POST" style="display:inline;">
+                            <button type="submit" class="text-link delete-button" onclick="return confirm('Tem certeza que deseja deletar este projeto?');">
+                                Deletar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            <% }); %>
+
+        </div>
+    </section>
+</main>
+<%- include('includes/footer') %>
+
+<script>
+    // Você precisará de um script ou biblioteca como 'method-override' 
+    // para fazer o Express reconhecer '?_method=DELETE' como DELETE.
+    // Se não estiver usando, mude a linha da action para uma rota POST dedicada.
+</script>

@@ -1,0 +1,35 @@
+<%- include('includes/head', { pageTitle: pageTitle }) %>
+<%- include('includes/navbar') %>
+<main class="section-padding">
+    <section class="form-section">
+        <h1 class="section-title">Editar Projeto: <%= projeto.titulo %></h1>
+        
+        <form action="/projetos/<%= projeto.id %>?_method=PUT" method="POST" class="projeto-form">
+            
+            <div class="form-group">
+                <label for="titulo">Título do Projeto</label>
+                <input type="text" id="titulo" name="titulo" value="<%= projeto.titulo %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" name="descricao" rows="4" required><%= projeto.descricao %></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="tecnologia">Tecnologias Usadas</label>
+                <input type="text" id="tecnologia" name="tecnologia" value="<%= projeto.tecnologia %>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="link">Link do Repositório (URL)</label>
+                <input type="url" id="link" name="link" value="<%= projeto.link %>" required>
+            </div>
+            
+            <form action="/projetos/<%= projeto.id %>?_method=PUT" method="POST" class="projeto-form">
+                <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+            </form>
+        </form>
+    </section>
+</main>
+<%- include('includes/footer') %>

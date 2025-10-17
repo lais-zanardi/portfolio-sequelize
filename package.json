@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
-"scripts": {
+  "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js"
-},
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lais-zanardi/portfolio-academico.git"
@@ -20,7 +20,8 @@
   "homepage": "https://github.com/lais-zanardi/portfolio-academico#readme",
   "dependencies": {
     "ejs": "^3.1.10",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "method-override": "^3.0.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"
