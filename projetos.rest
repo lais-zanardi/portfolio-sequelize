@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:3000
+@projetoId = 3  
+
+
+# ==========================================================
+# Rota: GET /projetos
+# ==========================================================
+GET {{baseUrl}}/projetos HTTP/1.1
+
+###
+
+# ==========================================================
+# Rota: POST /projetos
+# ==========================================================
+POST {{baseUrl}}/projetos HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+titulo=Novo Projeto Teste REST&descricao=Descricao para o novo projeto criado via REST Client.&tecnologia=Node.js, Express, MySQL&link=https://github.com/teste/repo
+
+###
+
+# ==========================================================
+# UPDATE 
+# ==========================================================
+POST {{baseUrl}}/projetos/{{projetoId}}?_method=PUT HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+titulo=Projeto Editado com Sucesso&descricao=Esta descricao foi atualizada usando o método PUT com Sequelize.&tecnologia=Node.js, Sequelize, MySQL, Teste&link=https://github.com/teste/repo-editado
+###
+
+# ==========================================================
+# DELETE 
+# ==========================================================
+POST {{baseUrl}}/projetos/{{projetoId}}?_method=DELETE HTTP/1.1
+
+###
+
+# ==========================================================
+# Rota: GET /disciplinas
+# ==========================================================
+GET {{baseUrl}}/disciplinas HTTP/1.1
+
+###
